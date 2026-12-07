@@ -38,7 +38,7 @@ export const portfolioQuery = queryOptions({
 export type StudyVersion = { label: string; url: string | null; image: string | null; chosen: boolean };
 export type Study = { key: string; title: string; category: string | null; featured: boolean; versions: StudyVersion[] };
 
-const STAGING = [".netlify.app", ".workers.dev", ".pages.dev", ".lovable.app", ".bluluma.com"];
+const STAGING = [".netlify.app", ".workers.dev", ".pages.dev", ".bluluma.com"];
 export const isRealDomain = (u: string | null) => !!u && !STAGING.some((d) => u.toLowerCase().includes(d));
 
 /** Group A/B rows by pair_title into studies; everything else is a single. Input order is preserved. */
