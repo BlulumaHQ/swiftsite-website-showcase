@@ -7,7 +7,7 @@ import { SITE_URL, CONTACT_EMAIL, OG_IMAGE } from "@/lib/site";
 import { SiteHeader, SiteFooter, StickyCta } from "@/components/SiteChrome";
 
 const TITLE = "SwiftSite — Brand-new website for $199 CAD";
-const DESC = "Your brand-new small business website in 3 easy steps: paste your site, get a free designer-checked preview in 48 hours, then launch it for a $199 CAD setup plus $25/month all-in hosting & care.";
+const DESC = "Your brand-new small business website in 3 easy steps: paste your site, get a free designer-approved preview within 24 hours, then launch it for a $199 CAD setup plus $25/month all-in hosting & care.";
 
 /** Free previews Sony reviews per week. Change this number any time. */
 const WEEKLY_SPOTS = 10;
@@ -93,8 +93,8 @@ const trustItems = ["Every site checked by a real designer", "Based in Vancouver
 
 const steps = [
   ["01", "Paste your website", "Takes 30 seconds", "Just your website address and email. Our AI reads your current site and pulls your services, photos, hours and contact details. You don't prepare anything."],
-  ["02", "We design your new website", "In your inbox within 48 hours", "A real, clickable website built from your content, checked by a designer before it reaches you."],
-  ["03", "You just approve it", "Then we go live", "Pay the $199 setup, send us 2 rounds of changes, and we put it live on your domain. Your email keeps working. You never touch the technical stuff."],
+  ["02", "We design your new website", "In your inbox within 24 hours", "AI builds two designs from your own words and photos. Our designer picks the best one before it reaches you."],
+  ["03", "You just approve it", "Then we go live", "Pay the $199 setup, send us 3 rounds of changes, and our designer checks every page before we put it live on your domain. Your email keeps working."],
 ];
 
 function HeroSteps() {
@@ -126,6 +126,9 @@ const faqs = [
   ["Is it really $199?", "Yes. $199 is a one-time setup fee to rebuild and launch your new website. After that, hosting & care is $25/month (or $250/year, 2 months free). You see your new website before you pay anything."],
   ["Why is it so cheap?", "Because most of the work is automated. Our AI reads your current website and rebuilds it in hours instead of weeks, with no meetings or questionnaires. What isn't automated is the design: Sony Lin, our lead designer with 20 years and 500+ websites behind him, checks every page before it reaches you. Fast because of AI, good because of a real designer."],
   ["What if I don't like it?", "Then you pay nothing. Your preview is free and no credit card is needed."],
+  ["Why does my preview say \"AI Design Draft\"?", "Your preview is built by AI in minutes so you can judge the look and layout right away. It's a first draft, not the finished site. After you launch, a designer with 20 years of experience checks, fixes and tests every page on desktop and mobile before it goes live."],
+  ["How long is my preview open?", "72 hours from the moment we send it. The timer at the top of your preview shows exactly how long is left. Missed it? Open the link and press Reopen, and we'll open it again."],
+  ["What happens after I pay?", "Within 1 business day your full website, with every page, is on your private preview link. You then get 3 rounds of changes: round 1 for the big things (layout, colours, photos, wording) in 2 business days, round 2 for details in 2 business days, round 3 for final polish in 1 business day. Then our designer does a final check and we connect it to your domain."],
   ["Do I have to pay monthly?", "Yes. Every SwiftSite website is hosted and looked after by us for $25/month, or $250/year. It's all-in: secure hosting, backups, security updates and up to 2 small edits a month. Month-to-month, cancel anytime. Your plan runs to the end of the period you've paid for, with no partial refunds."],
   ["Do I need to know anything technical?", "No. We handle the hosting, the updates and the setup on your domain. Need a photo or some text changed? Just email us."],
   ["Who owns the website?", "You do. Your domain and email were always yours and stay yours. If you ever cancel, we send you your website files."],
@@ -269,7 +272,7 @@ function Index() {
               <h1 className="ss-h1 mt-6">
                 Same business.<br />Brand-new website.<br /><span className="font-medium tnum">$199.</span>
               </h1>
-              <p className="ss-lead mt-6 max-w-[520px]">Paste your current website. In 48 hours, get a brand-new design built from your own words and photos. Love it? It's $199 to launch. Don't? You pay nothing.</p>
+              <p className="ss-lead mt-6 max-w-[520px]">Paste your current website. Within 24 hours, get a brand-new design built from your own words and photos. Love it? It's $199 to launch. Don't? You pay nothing.</p>
               <HeroSteps />
               <div className="mt-6"><UrlForm /></div>
               <SpotsNote className="mt-4" />
@@ -341,7 +344,7 @@ function Index() {
                 <h3 className="ss-card-title">Website setup</h3>
                 <p className="mt-4 flex items-baseline gap-3"><span className="tnum text-[64px] font-light leading-none tracking-[-2px]">$199</span><span className="text-muted-ink">CAD, one-time setup fee</span></p>
                 <ul className="mt-8 space-y-3 text-ink-2">
-                  {["A brand-new website, rebuilt from your current one", "Your words, photos and pages moved over", "Mobile-ready and fast-loading", "2 rounds of changes before launch", "Connected to your domain, email untouched"].map((f) => (
+                  {["A brand-new website, rebuilt from your current one", "Your words, photos and pages moved over", "Mobile-ready and fast-loading", "3 rounds of changes before launch", "Connected to your domain, email untouched"].map((f) => (
                     <li key={f} className="flex gap-3"><Check />{f}</li>
                   ))}
                 </ul>
@@ -381,7 +384,7 @@ function Index() {
             <h2 className="ss-h2 max-w-[720px]">See your new website before you spend a dollar.</h2>
             <div className="mt-10 flex w-full justify-center text-left"><UrlForm /></div>
             <SpotsNote className="mt-4" />
-            <p className="ss-small mt-4">Your new website in your inbox within 48 hours · Free · No credit card</p>
+            <p className="ss-small mt-4">Your new website in your inbox within 24 hours · Free · No credit card</p>
           </div>
         </section>
       </main>

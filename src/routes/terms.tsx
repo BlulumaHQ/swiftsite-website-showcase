@@ -29,7 +29,7 @@ function Terms() {
       </section>
       <section>
         <h2>2. Website setup ($199)</h2>
-        <p>If you love your preview, you pay a one-time $199 setup fee. This covers your new website, moving your existing content over, two rounds of changes before launch, and connecting the website to your domain. The setup fee is final once your website goes live.</p>
+        <p>If you love your preview, you pay a one-time $199 setup fee. This covers your new website, moving your existing content over, three rounds of changes before launch, a final designer check, and connecting the website to your domain. The setup fee is final once your website goes live.</p>
       </section>
       <section>
         <h2>3. Hosting &amp; care ($25/month or $250/year)</h2>

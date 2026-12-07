@@ -66,7 +66,7 @@ export function UrlForm() {
   if (done) {
     return (
       <p role="status" className="ss-success">
-        Got it! Your new website preview will arrive at {done} within 48 hours. Look for an email from info@swiftsite.ca.
+        Got it! Your new website preview will arrive at {done} within 24 hours. Look for an email from info@swiftsite.ca.
       </p>
     );
   }

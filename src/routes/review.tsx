@@ -4,7 +4,7 @@ import { ClientPage, Note, fieldCls } from "@/components/ClientPage";
 import { journey, projectIdFromUrl, uploadToSignedUrl } from "@/lib/journey";
 import { CONTACT_EMAIL } from "@/lib/site";
 
-// Private page linked from client emails: launch (pay) the preview, then send 2 rounds of changes, then approve.
+// Private page linked from client emails: launch (pay) the preview, then send 3 rounds of changes, then approve.
 export const Route = createFileRoute("/review")({
   head: () => ({
     meta: [{ title: "Your new website — SwiftSite" }, { name: "robots", content: "noindex, nofollow" }],
@@ -27,7 +27,7 @@ type Info = {
   pending: { round: number } | null;
 };
 
-const PRICE = { setup: 199, monthly: 25, yearly: 250, includedRounds: 2 };
+const PRICE = { setup: 199, monthly: 25, yearly: 250, includedRounds: 3 };
 
 function Review() {
   const [projectId, setProjectId] = useState("");
@@ -129,6 +129,16 @@ function Launch({ info, projectId, canceled }: { info: Info; projectId: string; 
           <li>✓ Connected to your domain. Your email keeps working.</li>
           <li>✓ Hosting, backups, security updates and up to 2 small edits every month</li>
         </ul>
+        <div className="mt-6 rounded-xl border border-hairline p-4">
+          <p className="ss-eyebrow">What happens after you pay</p>
+          <ol className="mt-3 space-y-2 text-[15px] text-ink-2">
+            <li><b>1. Within 1 business day:</b> your full website, every page, on your private preview link.</li>
+            <li><b>2. {P.includedRounds} rounds of changes:</b> big things first (layout, colours, photos, wording), then details, then final polish. Each round takes 1–2 business days.</li>
+            <li><b>3. Designer final check:</b> Sony Lin, 20 years and 500+ websites, tests every page on desktop and mobile.</li>
+            <li><b>4. We go live:</b> we connect your domain. Your domain and email always stay yours.</li>
+            <li><b>5. After launch:</b> hosting, backups, security updates and up to 2 small edits every month. Cancel anytime.</li>
+          </ol>
+        </div>
         <p className="mt-6 text-[15px] text-ink">Today: <b className="tnum">${today} CAD</b> <span className="text-muted-ink">(${P.setup} setup + first {plan === "yearly" ? "year" : "month"})</span></p>
         {error && <p className="ss-error mt-3" role="alert">{error}</p>}
         <button type="button" onClick={launch} disabled={busy} className="ss-btn ss-btn-primary mt-5 w-full sm:w-auto">
@@ -166,7 +176,7 @@ function AfterLaunch({ info, projectId, onChange }: { info: Info; projectId: str
       ) : left > 0 ? (
         <ChangesForm info={info} projectId={projectId} round={info.roundsUsed + 1} onSent={onChange} />
       ) : (
-        <Note>You've used both rounds of changes. Need something else before launch? Email <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</Note>
+        <Note>You've used all your rounds of changes. Need something else before launch? Email <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</Note>
       )}
       {!info.pending && <Approve projectId={projectId} onDone={onChange} />}
       <div className="ss-card">
