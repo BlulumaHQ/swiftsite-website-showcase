@@ -126,6 +126,7 @@ const faqs = [
   ["Is it really $199?", "Yes. $199 is a one-time setup fee to rebuild and launch your new website. After that, hosting & care is $25/month (or $250/year, 2 months free). You see your new website before you pay anything."],
   ["Why is it so cheap?", "Because most of the work is automated. Our AI reads your current website and rebuilds it in hours instead of weeks, with no meetings or questionnaires. What isn't automated is the design: Sony Lin, our lead designer with 20 years and 500+ websites behind him, checks every page before it reaches you. Fast because of AI, good because of a real designer."],
   ["What if I don't like it?", "Then you pay nothing. Your preview is free and no credit card is needed."],
+  ["Can you just fix my current website instead?", "Yes. Our Website Quick Fix is $99 CAD for up to 5 small fixes on any platform (WordPress, Wix, Squarespace, Shopify and more), done within 48 hours of getting access. No monthly plan needed."],
   ["Do I have to pay monthly?", "Yes. Every SwiftSite website is hosted and looked after by us for $25/month, or $250/year. It's all-in: secure hosting, backups, security updates and up to 2 small edits a month. Month-to-month, cancel anytime. Your plan runs to the end of the period you've paid for, with no partial refunds."],
   ["Do I need to know anything technical?", "No. We handle the hosting, the updates and the setup on your domain. Need a photo or some text changed? Just email us."],
   ["Who owns the website?", "You do. Your domain and email were always yours and stay yours. If you ever cancel, we send you your website files."],
@@ -366,6 +367,26 @@ function Index() {
                 <p className="text-ink-2">Add SEO after your new site goes live.</p>
               </div>
               <a href={`mailto:${CONTACT_EMAIL}`} className="ss-btn ss-btn-ghost">Ask about SEO</a>
+            </div>
+            <div className="mx-auto mt-6 max-w-[960px] rounded-[14px] border border-[#c9d6e6] bg-white p-8">
+              <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+                <div className="max-w-[560px]">
+                  <p className="ss-eyebrow">Not ready for a new website?</p>
+                  <h3 className="ss-card-title mt-3">Website Quick Fix</h3>
+                  <p className="mt-3 text-ink-2">Keep your current website. We just fix what's broken. WordPress, Wix, Squarespace, Shopify, GoDaddy or custom code: if you can give us access, we can fix it. No monthly plan needed.</p>
+                  <ul className="mt-5 grid gap-2.5 text-ink-2 sm:grid-cols-2">
+                    {["Broken links and buttons", "Phone, email and map buttons that don't work", "Contact form that doesn't send", "Leftover template text", "Outdated hours, prices or photos", "Layout glitches on phones"].map((f) => (
+                      <li key={f} className="flex gap-3"><Check />{f}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-5 text-[14px] text-ink-2">Up to 5 small fixes · done within 48 hours of getting access · we confirm the list before you pay.</p>
+                  <p className="mt-1 text-[13px] text-muted-ink">Not included: redesigns, new pages, new features, plugin or theme licence fees.</p>
+                </div>
+                <div className="flex shrink-0 flex-col items-start gap-4 md:items-end">
+                  <p className="flex items-baseline gap-2"><span className="tnum text-[48px] font-light leading-none tracking-[-1.5px]">$99</span><span className="text-muted-ink">CAD</span></p>
+                  <a href={`mailto:${CONTACT_EMAIL}?subject=Quick%20Fix%20request&body=My%20website%20URL%3A%20%0AWhat%27s%20broken%3A%20`} className="ss-btn ss-btn-ghost">Request a Quick Fix</a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
