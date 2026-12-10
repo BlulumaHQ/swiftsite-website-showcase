@@ -82,9 +82,27 @@ async function handleLead(request: Request): Promise<Response> {
   return json(502, { ok: false });
 }
 
+// Auto-generated homepage concepts: /pv/<projectId>/A (shown inside the /preview viewer).
+const AUTO_PREVIEW_URL = "https://czdbnlewbbwbtgjjwute.supabase.co/functions/v1/auto-preview";
+async function servePreview(projectId: string, v: string): Promise<Response> {
+  const r = await fetch(AUTO_PREVIEW_URL, {
+    method: "POST",
+    headers: { "content-type": "application/json", apikey: JOURNEY_KEY, authorization: `Bearer ${JOURNEY_KEY}` },
+    body: JSON.stringify({ action: "html", projectId, v }),
+  });
+  const data = (await r.json().catch(() => ({}))) as { html?: string };
+  if (!r.ok || !data.html) return new Response("Preview not found", { status: 404, headers: { "x-robots-tag": "noindex" } });
+  return new Response(data.html, {
+    headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex, nofollow", "cache-control": "private, max-age=60" },
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
-    if (new URL(request.url).pathname === "/api/lead") return handleLead(request);
+    const path = new URL(request.url).pathname;
+    if (path === "/api/lead") return handleLead(request);
+    const pv = path.match(/^\/pv\/([0-9a-f-]{36})\/([AB])\/?$/i);
+    if (pv) return servePreview(pv[1] ?? "", (pv[2] ?? "A").toUpperCase());
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

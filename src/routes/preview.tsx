@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { ClientPage, Note, fieldCls } from "@/components/ClientPage";
 import { journey, projectIdFromUrl } from "@/lib/journey";
 
-// Preview links in client emails (/preview?p=<project>). Open → straight to the new website.
+// Preview links in client emails (/preview?p=<project>). Open → full-screen viewer with a "Concept style only"
+// top bar, 2-day countdown and a Buy Now button (→ /review, the launch + checkout page).
 // Closed → "Reopen" (48h, Sony is notified) or a short message to us (keeps it open 7 days).
 export const Route = createFileRoute("/preview")({
   head: () => ({
@@ -12,7 +13,64 @@ export const Route = createFileRoute("/preview")({
   component: Preview,
 });
 
-type Gate = { open: boolean; business: string; firstName: string; imgA?: string | null; url?: string; urlA?: string };
+type Gate = {
+  open: boolean;
+  business: string;
+  firstName: string;
+  imgA?: string | null;
+  url?: string;
+  urlA?: string;
+  expiresAt?: string | null;
+  paid?: boolean;
+  reviewUrl?: string;
+};
+
+function useCountdown(expiresAt?: string | null) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  if (!expiresAt) return null;
+  const ms = new Date(expiresAt).getTime() - now;
+  if (ms <= 0) return "Closing now";
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const hms = `${pad(Math.floor((s % 86400) / 3600))}h ${pad(Math.floor((s % 3600) / 60))}m ${pad(s % 60)}s`;
+  return d > 0 ? `${d}d ${hms}` : hms;
+}
+
+function Viewer({ gate, projectId }: { gate: Gate; projectId: string }) {
+  const left = useCountdown(gate.paid ? null : gate.expiresAt);
+  const buy = gate.reviewUrl || `/review?p=${encodeURIComponent(projectId)}`;
+  return (
+    <div className="fixed inset-0 z-[100] flex flex-col bg-[#0b1220]">
+      <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 text-white shadow-lg md:flex-nowrap md:px-5 md:py-2.5">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="whitespace-nowrap rounded-full bg-[#ffd84d] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#0b1220]">Concept style only</span>
+          <span className="hidden truncate text-sm text-white/75 lg:inline">Homepage concept. After you launch, we build every page and fine-tune it with you.</span>
+        </div>
+        {left && (
+          <div className="ml-auto flex items-center gap-1.5 whitespace-nowrap text-xs md:text-sm">
+            <span className="text-white/60">Closes in</span>
+            <span className="font-mono font-semibold tabular-nums">{left}</span>
+          </div>
+        )}
+        <a href={gate.urlA || gate.url} target="_blank" rel="noopener" title="Open full page" className="hidden text-sm text-white/70 hover:text-white md:inline">
+          Full page ↗
+        </a>
+        <a
+          href={buy}
+          className={`whitespace-nowrap rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#0b1220] shadow ${left ? "md:ml-4" : "ml-auto"}`}
+        >
+          {gate.paid ? "Back to my project" : "Buy Now"}
+        </a>
+      </div>
+      <iframe src={gate.urlA || gate.url} title="Your new homepage concept" className="w-full flex-1 border-0 bg-white" />
+    </div>
+  );
+}
 
 const REASONS = [
   { key: "time", label: "I need more time to decide" },
@@ -40,7 +98,7 @@ function Preview() {
       return;
     }
     journey<Gate>({ action: "preview_gate", projectId: id, v: "A" })
-      .then((g) => (g.open && g.url ? window.location.replace(g.url) : setGate(g)))
+      .then((g) => setGate(g))
       .catch((e) => setLoadError(e instanceof Error ? e.message : "We couldn't find your website."));
   }, []);
 
@@ -49,8 +107,9 @@ function Preview() {
     setError("");
     try {
       const g = await journey<Gate>({ action: "preview_reopen", projectId, v: "A" });
-      if (!g.url) throw new Error("Something went wrong. Please try again.");
-      window.location.replace(g.url);
+      if (!g.open) throw new Error("Something went wrong. Please try again.");
+      setGate(g);
+      setBusy("");
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
       setBusy("");
@@ -84,6 +143,8 @@ function Preview() {
       </ClientPage>
     );
   }
+
+  if (gate?.open) return <Viewer gate={gate} projectId={projectId} />;
 
   const title = gate ? `${gate.firstName ? `${gate.firstName}, your` : "Your"} preview is closed` : "Your new website";
 
