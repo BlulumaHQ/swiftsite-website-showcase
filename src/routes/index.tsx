@@ -7,7 +7,7 @@ import { SITE_URL, CONTACT_EMAIL, OG_IMAGE } from "@/lib/site";
 import { SiteHeader, SiteFooter, StickyCta } from "@/components/SiteChrome";
 
 const TITLE = "SwiftSite — Brand-new website for $199 CAD";
-const DESC = "Your brand-new small business website in 3 easy steps: paste your site, get a free designer-checked preview in 48 hours, then launch it for a $199 CAD setup plus $25/month all-in hosting & care.";
+const DESC = "Brand-new small business website in Canada: paste your site, get a free designer-checked preview in 48 hours, launch for $199 CAD + $25/month hosting.";
 
 /** Free previews Sony reviews per week. Change this number any time. */
 const WEEKLY_SPOTS = 10;
@@ -58,10 +58,10 @@ function HeroVisual() {
         </div>
       </div>
       <BrowserCard className="absolute bottom-12 right-0 w-[80%] rotate-1" label="After: your new website">
-        <img src={after} alt="" loading="eager" fetchPriority="high" decoding="async" className="block aspect-[16/10] w-full rounded-md object-cover object-top" />
+        <img src={after} alt="Example of a small business website after a SwiftSite rebuild" loading="eager" fetchPriority="high" decoding="async" className="block aspect-[16/10] w-full rounded-md object-cover object-top" />
       </BrowserCard>
       <div className="absolute bottom-0 left-[4%] flex items-center gap-3 rounded-2xl border border-hairline bg-white px-4 py-3 shadow-lg">
-        <img src="/images/sony-lin-swiftsite-lead-designer.webp" alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
+        <img src="/images/sony-lin-swiftsite-lead-designer.webp" alt="SwiftSite lead designer" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
         <span>
           <span className="block text-[13px] font-medium text-ink">Checked by Sony Lin</span>
           <span className="block text-[12px] text-muted-ink">Lead designer · 500+ websites</span>
