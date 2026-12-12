@@ -35,7 +35,7 @@ const CASES = [
 function Tag({ after }: { after?: boolean }) {
   return (
     <span
-      className={`pointer-events-none absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-[12px] font-medium tracking-[0.08em] ${
+      className={`pointer-events-none absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-[14px] font-medium tracking-[0.08em] ${
         after ? "bg-mint text-ink" : "bg-white text-ink"
       }`}
     >

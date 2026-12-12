@@ -96,7 +96,7 @@ function Choice({ options, value, onChange }: { options: Option[]; value: string
           <button type="button" key={o.value} onClick={() => onChange(o.value)} aria-pressed={on}
             className={`rounded-xl border px-4 py-3 text-left transition ${on ? "border-blue ring-2 ring-blue/20" : "border-hairline hover:border-[#c9d6e6]"}`}>
             <span className="block text-[15px] font-medium text-ink">{o.label}</span>
-            {o.hint && <span className="mt-1 block text-[13px] text-muted-ink">{o.hint}</span>}
+            {o.hint && <span className="mt-1 block text-[14px] text-muted-ink">{o.hint}</span>}
           </button>
         );
       })}
@@ -108,7 +108,7 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
   return (
     <section className="ss-card">
       <h2 className="flex items-center gap-3 text-[20px] font-normal text-ink">
-        <span className="tnum flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-medium text-white">{n}</span>
+        <span className="tnum flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-[14px] font-medium text-white">{n}</span>
         {title}
       </h2>
       <div className="mt-4 space-y-4">{children}</div>

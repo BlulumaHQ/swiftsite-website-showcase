@@ -63,8 +63,8 @@ function HeroVisual() {
       <div className="absolute bottom-0 left-[4%] flex items-center gap-3 rounded-2xl border border-hairline bg-white px-4 py-3 shadow-lg">
         <img src="/images/sony-lin-swiftsite-lead-designer.webp" alt="SwiftSite lead designer" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
         <span>
-          <span className="block text-[13px] font-medium text-ink">Checked by Sony Lin</span>
-          <span className="block text-[12px] text-muted-ink">Lead designer · 500+ websites</span>
+          <span className="block text-[14px] font-medium text-ink">Checked by Sony Lin</span>
+          <span className="block text-[14px] text-muted-ink">Lead designer · 500+ websites</span>
         </span>
       </div>
     </div>
@@ -99,13 +99,13 @@ const steps = [
 
 function HeroSteps() {
   return (
-    <ol className="mt-6 grid max-w-[560px] gap-2 sm:grid-cols-3" aria-label="3 easy steps">
+    <ol className="ss-hero-steps mt-6 grid max-w-[560px] gap-2 sm:grid-cols-3" aria-label="3 easy steps">
       {steps.map(([n, t, time]) => (
         <li key={n} className="flex items-center gap-3 rounded-xl border border-hairline bg-white/80 px-3 py-2.5">
-          <span className="tnum flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-medium text-white">{Number(n)}</span>
+          <span className="tnum flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-[14px] font-medium text-white">{Number(n)}</span>
           <span className="leading-tight">
             <span className="block text-[14px] font-medium text-ink">{t}</span>
-            <span className="block text-[12px] text-muted-ink">{time}</span>
+            <span className="block text-[14px] text-muted-ink">{time}</span>
           </span>
         </li>
       ))}
@@ -263,7 +263,7 @@ function Index() {
           </div>
           <div className="ss-container relative grid items-center gap-16 lg:grid-cols-[1.1fr_1fr]">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white/80 px-3.5 py-1.5 text-[13px] font-normal text-ink-2">
+              <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white/80 px-3.5 py-1.5 text-[14px] font-normal text-ink-2">
                 <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
                 AI-built · Designer-checked · Made in Vancouver
               </span>
@@ -380,7 +380,7 @@ function Index() {
                     ))}
                   </ul>
                   <p className="mt-5 text-[14px] text-ink-2">Up to 5 small fixes · done within 48 hours of getting access · we confirm the list before you pay.</p>
-                  <p className="mt-1 text-[13px] text-muted-ink">Not included: redesigns, new pages, new features, plugin or theme licence fees.</p>
+                  <p className="mt-1 text-[14px] text-muted-ink">Not included: redesigns, new pages, new features, plugin or theme licence fees.</p>
                 </div>
                 <div className="flex shrink-0 flex-col items-start gap-4 md:items-end">
                   <p className="flex items-baseline gap-2"><span className="tnum text-[48px] font-light leading-none tracking-[-1.5px]">$99</span><span className="text-muted-ink">CAD</span></p>
