@@ -3,8 +3,8 @@ import { SITE_URL, OG_IMAGE } from "@/lib/site";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { Portfolio } from "@/components/Portfolio";
 
-const TITLE = "Work — SwiftSite";
-const DESC = "Real small business websites rebuilt by SwiftSite and launched for our clients in Canada and beyond.";
+const TITLE = "Small Business Website Redesigns in Canada | SwiftSite Work";
+const DESC = "See old small business websites in Canada rebuilt brand-new by SwiftSite, checked by a designer and launched on our clients' own domains.";
 
 export const Route = createFileRoute("/work")({
   head: () => ({
@@ -35,7 +35,7 @@ function Work() {
       <main>
         <section className="ss-container pb-12 pt-12 md:pt-16">
           <p className="ss-eyebrow">Work</p>
-          <h1 className="ss-h1 mt-4 max-w-[860px]">Real businesses. Brand-new websites.</h1>
+          <h1 className="ss-h1 mt-4 max-w-[860px]">Real Canadian businesses. Brand-new websites.</h1>
           <p className="ss-lead mt-6 max-w-[640px]">Every site here was rebuilt from the client's own words and photos, checked by a designer, and launched on their domain.</p>
         </section>
 

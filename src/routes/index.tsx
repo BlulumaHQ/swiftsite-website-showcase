@@ -6,8 +6,8 @@ import { BeforeAfter } from "@/components/BeforeAfter";
 import { SITE_URL, CONTACT_EMAIL, OG_IMAGE } from "@/lib/site";
 import { SiteHeader, SiteFooter, StickyCta } from "@/components/SiteChrome";
 
-const TITLE = "SwiftSite — Brand-new website for $199 CAD";
-const DESC = "Brand-new small business website in Canada: paste your site, get a free designer-checked preview in 48 hours, launch for $199 CAD + $25/month hosting.";
+const TITLE = "Small Business Website Redesign Canada — $199 | SwiftSite";
+const DESC = "Small business website redesign in Canada: paste your site, get a free designer-checked preview in 48 hours, launch for $199 CAD + $25/month hosting.";
 
 /** Free previews Sony reviews per week. Change this number any time. */
 const WEEKLY_SPOTS = 10;
@@ -134,6 +134,15 @@ const faqs = [
   ["Can you add online booking or a store?", "SwiftSite rebuilds informational websites. If you already use a booking or ordering system, we link to it from your new site. Custom features are quoted separately."],
 ];
 
+/** FAQPage schema from the visible FAQ above (the "why so cheap" answer names a person, so it stays out). */
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs
+    .filter(([q]) => q !== "Why is it so cheap?")
+    .map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+
 const testimonials = [
   {
     quote: "I highly recommend his web design and development services. Working with him has been a fantastic experience. He delivers not just a website, but a complete business solution designed to enhance your brand, generate leads, and support long-term growth. If you're considering upgrading your online presence, I am confident that you'll be impressed with both the process and the results.",
@@ -225,6 +234,11 @@ function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="ss-section">
+      <script
+        type="application/ld+json"
+        // Same questions and answers as shown below (JSON.stringify with "<" escaped).
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
+      />
       <div className="ss-container">
         <div className="mx-auto max-w-[840px]">
           <p className="ss-eyebrow text-center">FAQ</p>
@@ -263,12 +277,14 @@ function Index() {
           </div>
           <div className="ss-container relative grid items-center gap-16 lg:grid-cols-[1.1fr_1fr]">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white/80 px-3.5 py-1.5 text-[14px] font-normal text-ink-2">
-                <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
-                AI-built · Designer-checked · Made in Vancouver
-              </span>
-              <h1 className="ss-h1 mt-6">
-                Same business.<br />Brand-new website.<br /><span className="font-medium tnum">$199.</span>
+              <h1 className="ss-h1">
+                <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white/80 px-3.5 py-1.5 text-[14px] font-normal leading-normal tracking-normal text-ink-2">
+                  <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
+                  Small business website redesign in Canada
+                </span>
+                <span className="mt-6 block">
+                  Same business.<br />Brand-new website.<br /><span className="font-medium tnum">$199.</span>
+                </span>
               </h1>
               <p className="ss-lead mt-6 max-w-[520px]">Paste your current website. In 48 hours, get a brand-new design built from your own words and photos. Love it? It's $199 to launch. Don't? You pay nothing.</p>
               <HeroSteps />
