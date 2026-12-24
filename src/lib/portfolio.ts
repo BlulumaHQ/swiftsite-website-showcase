@@ -68,3 +68,16 @@ export function buildPortfolio(rows: PortfolioItem[]): { studies: Study[]; singl
   studies.sort((a, b) => Number(b.featured) - Number(a.featured));
   return { studies, singles };
 }
+
+/** Current full-page screenshots by CMS slug, so hard-coded case examples follow the live websites. */
+export const shotsQuery = (slugs: string[]) => queryOptions({
+  queryKey: ["cms", "shots", ...slugs],
+  staleTime: 5 * 60_000,
+  retry: 1,
+  queryFn: async (): Promise<Record<string, string | null>> => {
+    const { data, error } = await cms().from("portfolio_feed").select("slug,homepage_full_url").in("slug", slugs);
+    if (error) throw error;
+    const rows = (data ?? []) as unknown as { slug: string; homepage_full_url: string | null }[];
+    return Object.fromEntries(rows.map((r) => [r.slug, r.homepage_full_url]));
+  },
+});

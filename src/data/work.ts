@@ -22,8 +22,8 @@ export const studies: Study[] = [
     id: "kchen",
     client: "K. Chen Construction Management",
     industry: "Construction",
-    versionA: { image: IMG + "kchenconstruction/a-netlify-desktop.jpg", url: "https://kchenconstruction-a.netlify.app/" },
-    versionB: { image: IMG + "kchenconstruction/live-netlify-desktop.jpg", url: "https://kchencm.com/" },
+    versionA: { image: IMG + "_refresh/95054f4f-93fe-47c8-b398-b125e4ce6784/1798073605684/desktop.webp", url: "https://kchenconstruction-a.netlify.app/" },
+    versionB: { image: IMG + "_refresh/3aeecb33-9940-4e8f-b94f-d523d4ea2a6b/1798072407491/desktop.webp", url: "https://kchencm.com/" },
     chosen: "B",
   },
   {
@@ -38,8 +38,8 @@ export const studies: Study[] = [
     id: "btn",
     client: "BTN Hospitality Consultancy",
     industry: "Professional services",
-    versionA: { image: IMG + "btn/live-netlify-desktop.jpg", url: "https://btnpro.ca/" },
-    versionB: { image: IMG + "btn/b-netlify-desktop.jpg", url: "https://btn-b.netlify.app/" },
+    versionA: { image: IMG + "_refresh/1d5a111a-143c-43ca-a99f-339421afa80f/1798105592055/desktop.webp", url: "https://btnpro.ca/" },
+    versionB: { image: IMG + "_refresh/0849e108-0133-4c54-bb9e-f69db0c73c39/1798105592268/desktop.webp", url: "https://btn-b.netlify.app/" },
     chosen: "A",
   },
   {

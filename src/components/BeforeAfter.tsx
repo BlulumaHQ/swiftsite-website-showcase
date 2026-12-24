@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { ScrollShot } from "@/components/ScrollShot";
+import { shotsQuery } from "@/lib/portfolio";
 
 const CMS_SHOTS =
   "https://uzdjwpkgldzhnoxjeyrw.supabase.co/storage/v1/object/public/content-images/b237218e-d944-4af0-87b2-09379102e53e/portfolio";
@@ -11,7 +13,8 @@ const CASES = [
     name: "K. Chen Construction",
     industry: "Construction",
     before: "/images/before-after/kchen-before.webp",
-    after: `${CMS_SHOTS}/kchenconstruction/live-netlify-full.jpg?v=1794399032723`,
+    slug: "kchenconstruction-b",
+    after: `${CMS_SHOTS}/_refresh/3aeecb33-9940-4e8f-b94f-d523d4ea2a6b/1798072407491/full.webp`,
     url: "https://kchencm.com/",
   },
   {
@@ -19,7 +22,8 @@ const CASES = [
     name: "Little Mountain Dental",
     industry: "Dental clinic",
     before: "/images/before-after/littlemountain-before.webp",
-    after: `${CMS_SHOTS}/littlemountaindental/live-netlify-full.jpg?v=1794399221721`,
+    slug: "littlemountaindental",
+    after: `${CMS_SHOTS}/_refresh/b6b8a182-5171-440d-b41f-f563e590f65f/1798105592636/full.webp`,
     url: "https://littlemountaindental.ca/",
   },
   {
@@ -27,10 +31,13 @@ const CASES = [
     name: "Architect 57",
     industry: "Architecture",
     before: "/images/before-after/architect57-before.webp",
+    slug: "",
     after: "/images/before-after/architect57-after.webp",
     url: "https://architect57.com/",
   },
 ] as const;
+
+const SLUGS = CASES.map((c) => c.slug).filter(Boolean);
 
 function Tag({ after }: { after?: boolean }) {
   return (
@@ -46,7 +53,9 @@ function Tag({ after }: { after?: boolean }) {
 
 export function BeforeAfter() {
   const [active, setActive] = useState(0);
+  const { data: shots } = useQuery(shotsQuery(SLUGS));
   const c = CASES[active]!;
+  const after = shots?.[c.slug] || c.after;
   return (
     <section id="work" className="ss-section bg-ink text-white" aria-labelledby="work-h">
       <div className="ss-container">
@@ -92,7 +101,7 @@ export function BeforeAfter() {
             rel="noopener noreferrer"
             className="ss-shot-card relative block min-w-0 rounded-[10px] outline outline-2 outline-offset-4 outline-mint"
           >
-            <ScrollShot src={c.after} alt={`${c.name} website after SwiftSite`} dark />
+            <ScrollShot src={after} alt={`${c.name} website after SwiftSite`} dark />
             <Tag after />
           </a>
         </div>
