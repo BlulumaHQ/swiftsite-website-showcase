@@ -82,27 +82,33 @@ async function handleLead(request: Request): Promise<Response> {
   return json(502, { ok: false });
 }
 
-// Auto-generated homepage concepts: /pv/<projectId>/A (shown inside the /preview viewer).
+// Auto-generated homepage concepts: /pv/<projectId or short code>/A (shown inside the /p/<code> viewer).
 const AUTO_PREVIEW_URL = "https://czdbnlewbbwbtgjjwute.supabase.co/functions/v1/auto-preview";
-async function servePreview(projectId: string, v: string): Promise<Response> {
+async function servePreview(projectId: string, v: string, k?: string): Promise<Response> {
   const r = await fetch(AUTO_PREVIEW_URL, {
     method: "POST",
     headers: { "content-type": "application/json", apikey: JOURNEY_KEY, authorization: `Bearer ${JOURNEY_KEY}` },
-    body: JSON.stringify({ action: "html", projectId, v }),
+    body: JSON.stringify({ action: "html", projectId, v, k }),
   });
-  const data = (await r.json().catch(() => ({}))) as { html?: string };
+  const data = (await r.json().catch(() => ({}))) as { html?: string; closed?: string };
+  // Closed: send the visitor to the "preview is closed, reopen?" page.
+  if (r.ok && data.closed) {
+    const to = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(data.closed) ? `/preview?p=${data.closed}` : `/p/${data.closed}`;
+    return new Response(null, { status: 302, headers: { location: to, "cache-control": "no-store", "x-robots-tag": "noindex" } });
+  }
   if (!r.ok || !data.html) return new Response("Preview not found", { status: 404, headers: { "x-robots-tag": "noindex" } });
   return new Response(data.html, {
-    headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex, nofollow", "cache-control": "private, max-age=60" },
+    headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex, nofollow", "cache-control": k ? "no-store" : "private, max-age=60", "referrer-policy": "same-origin" },
   });
 }
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
-    const path = new URL(request.url).pathname;
+    const url = new URL(request.url);
+    const path = url.pathname;
     if (path === "/api/lead") return handleLead(request);
-    const pv = path.match(/^\/pv\/([0-9a-f-]{36})\/([AB])\/?$/i);
-    if (pv) return servePreview(pv[1] ?? "", (pv[2] ?? "A").toUpperCase());
+    const pv = path.match(/^\/pv\/([0-9a-z-]{8,60})\/([AB])\/?$/i);
+    if (pv) return servePreview(pv[1] ?? "", (pv[2] ?? "A").toUpperCase(), url.searchParams.get("k") || undefined);
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

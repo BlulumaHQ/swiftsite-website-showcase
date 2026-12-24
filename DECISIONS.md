@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：README、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-24：preview 連結縮短成 `/p/店名-6碼`（Sony 核准，跟 SwiftLift 同一套）；舊連結照樣能開。過期後 `/pv/…` 原始頁也一起關，改帶到重新開放頁。
 - 2026-12-24：表單加 Turnstile（只驗證送出，不擋爬蟲）；可疑 lead 由 client-journey 擋下，不寄信也不做 AI preview，等 Sony 按信裡的按鈕。
 - 2026-12-12：UI QA：桌面 logo 48px，低於 14px 的文字提高，短筆電隱藏 hero 步驟讓表單按鈕留在首屏。
 - 2026-12-10：首頁 meta description ≤155 字元，After 預覽圖與設計師照片加 alt 文字。

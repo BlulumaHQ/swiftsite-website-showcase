@@ -32,3 +32,9 @@ export const projectIdFromUrl = () => {
   if (typeof window === "undefined") return "";
   return new URLSearchParams(window.location.search).get("p") || "";
 };
+
+/** The key of a preview link: the short code in /p/<code>, or the project id in /preview?p=<id>. */
+export const previewKeyFromUrl = () => {
+  if (typeof window === "undefined") return "";
+  return window.location.pathname.match(/^\/p\/([a-z0-9-]+)/i)?.[1]?.toLowerCase() || projectIdFromUrl();
+};
