@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type FormEvent } from "react";
+import Turnstile from "./Turnstile";
 
 const DOMAIN_RE = /^(https?:\/\/)?(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(\/.*)?$/i;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -35,8 +36,9 @@ export function UrlForm() {
   const [hp, setHp] = useState("");
   const startedAt = useRef(Date.now());
 
-  async function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const turnstile = String(new FormData(e.currentTarget).get("cf-turnstile-response") || "");
     if (!DOMAIN_RE.test(url.trim())) {
       setError("Please enter your website address, like yourbusiness.ca");
       return;
@@ -51,7 +53,7 @@ export function UrlForm() {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ url: url.trim(), email: email.trim(), website_hp: hp, _t: startedAt.current }),
+        body: JSON.stringify({ url: url.trim(), email: email.trim(), website_hp: hp, _t: startedAt.current, turnstile }),
       });
       if (!res.ok) throw new Error(String(res.status));
       trackLead();
@@ -108,6 +110,7 @@ export function UrlForm() {
         <button type="submit" disabled={sending} className="ss-btn ss-btn-primary">{sending ? "Sending…" : "Get my free preview"}</button>
       </div>
       <input type="text" name="website_hp" value={hp} onChange={(e) => setHp(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }} />
+      <Turnstile error={error} />
       {error && <p className="ss-error mt-2" role="alert">{error}</p>}
     </form>
   );

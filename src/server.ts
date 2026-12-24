@@ -58,7 +58,7 @@ async function handleLead(request: Request): Promise<Response> {
   if (request.method !== "POST") return json(405, { ok: false });
   let f: Record<string, string> = {};
   try {
-    f = Object.fromEntries(Object.entries(await request.json()).map(([k, v]) => [k, String(v ?? "").slice(0, 2000)]));
+    f = Object.fromEntries(Object.entries(await request.json()).map(([k, v]) => [k, String(v ?? "").slice(0, 2100)]));
   } catch {
     return json(400, { ok: false });
   }
@@ -71,7 +71,7 @@ async function handleLead(request: Request): Promise<Response> {
     const res = await fetch(JOURNEY_URL, {
       method: "POST",
       headers: { "content-type": "application/json", apikey: JOURNEY_KEY },
-      body: JSON.stringify({ action: "swiftsite_lead", url, email }),
+      body: JSON.stringify({ action: "swiftsite_lead", url, email, turnstile: f["turnstile"] || "" }),
       signal: AbortSignal.timeout(10000),
     });
     if (res.ok) return json(200, { ok: true });

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/privacy")({
 
 function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" updated="November 19, 2026">
+    <LegalPage title="Privacy Policy" updated="December 24, 2026">
       <section>
         <p>SwiftSite is a website design service based in Vancouver, British Columbia. This policy explains what information we collect, why we collect it and how we look after it.</p>
       </section>
@@ -44,7 +44,7 @@ function Privacy() {
       </section>
       <section>
         <h2>Who we share it with</h2>
-        <p>Only the service providers we need to run SwiftSite, such as our payment processor (Stripe), our hosting and network provider (Cloudflare), and our email provider. They may only use your information to provide their service to us.</p>
+        <p>Only the service providers we need to run SwiftSite, such as our payment processor (Stripe), our hosting, network and form spam protection provider (Cloudflare), and our email provider. They may only use your information to provide their service to us.</p>
       </section>
       <section>
         <h2>How long we keep it</h2>
