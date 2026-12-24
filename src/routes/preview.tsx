@@ -46,28 +46,26 @@ function Viewer({ gate, projectId }: { gate: Gate; projectId: string }) {
   const buy = gate.reviewUrl || `/review?p=${encodeURIComponent(projectId)}`;
   return (
     <div className="fixed inset-0 z-[100] flex flex-col bg-[#0b1220]">
-      <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 text-white shadow-lg md:flex-nowrap md:px-5 md:py-2.5">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="whitespace-nowrap rounded-full bg-[#ffd84d] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#0b1220]">Concept style only</span>
+      {/* Desktop: one bar on top. Phone and tablet: nothing on top, one slim bar at the bottom (time left on the left, button on the right). */}
+      <div className="order-2 flex shrink-0 items-center gap-3 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] text-white shadow-[0_-6px_24px_rgba(0,0,0,.18)] lg:order-none lg:px-5 lg:py-2.5 lg:shadow-lg">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5 lg:flex-row lg:items-center lg:gap-3">
+          <span className="whitespace-nowrap text-[12px] font-semibold text-[#ffd84d] lg:rounded-full lg:bg-[#ffd84d] lg:px-2.5 lg:py-1 lg:text-[11px] lg:font-bold lg:uppercase lg:tracking-wide lg:text-[#0b1220]">Concept style only</span>
           <span className="hidden truncate text-sm text-white/75 lg:inline">Homepage concept. After you launch, we build every page and fine-tune it with you.</span>
+          {left && (
+            <div className="flex items-baseline gap-1.5 whitespace-nowrap text-[13px] lg:ml-auto lg:text-sm">
+              <span className="text-white/60">Closes in</span>
+              <span className="font-semibold tabular-nums">{left}</span>
+            </div>
+          )}
         </div>
-        {left && (
-          <div className="ml-auto flex items-center gap-1.5 whitespace-nowrap text-xs md:text-sm">
-            <span className="text-white/60">Closes in</span>
-            <span className="font-mono font-semibold tabular-nums">{left}</span>
-          </div>
-        )}
-        <a href={gate.urlA || gate.url} target="_blank" rel="noopener" title="Open full page" className="hidden text-sm text-white/70 hover:text-white md:inline">
+        <a href={gate.urlA || gate.url} target="_blank" rel="noopener" title="Open full page" className="hidden text-sm text-white/70 hover:text-white lg:inline">
           Full page ↗
         </a>
-        <a
-          href={buy}
-          className={`whitespace-nowrap rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#0b1220] shadow ${left ? "md:ml-4" : "ml-auto"}`}
-        >
+        <a href={buy} className="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-white px-6 text-[15px] font-bold text-[#0b1220] lg:min-h-10 lg:px-5 lg:text-sm">
           {gate.paid ? "Back to my project" : "Buy Now"}
         </a>
       </div>
-      <iframe src={gate.urlA || gate.url} title="Your new homepage concept" className="w-full flex-1 border-0 bg-white" />
+      <iframe src={gate.urlA || gate.url} title="Your new homepage concept" className="order-1 min-h-0 w-full flex-1 border-0 bg-white lg:order-none" />
     </div>
   );
 }
