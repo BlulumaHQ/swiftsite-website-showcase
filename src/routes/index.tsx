@@ -7,7 +7,7 @@ import { SITE_URL, CONTACT_EMAIL, OG_IMAGE } from "@/lib/site";
 import { SiteHeader, SiteFooter, StickyCta } from "@/components/SiteChrome";
 
 const TITLE = "Small Business Website Redesign Canada — $199 | SwiftSite";
-const DESC = "Small business website redesign in Canada: paste your site, get a free designer-checked preview in 48 hours, launch for $199 CAD + $25/month hosting.";
+const DESC = "Small business website redesign in Canada: paste your site, get a free designer-checked preview in 48 hours. $199 CAD setup, $25/month hosting & care.";
 
 /** Free previews Sony reviews per week. Change this number any time. */
 const WEEKLY_SPOTS = 10;
@@ -143,6 +143,21 @@ const faqSchema = {
     .map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
 };
 
+/** Organization schema: only facts shown on the site (name, email in footer, Canada-wide service). No person, address or phone. */
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#organization`,
+  name: "SwiftSite",
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/swiftsite-logo-email.png`,
+  image: OG_IMAGE,
+  description: "Brand-new websites for Canadian small businesses. Paste your current site, get a free designer-checked preview in 48 hours, launch for $199 CAD.",
+  email: CONTACT_EMAIL,
+  areaServed: { "@type": "Country", name: "Canada" },
+  contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: CONTACT_EMAIL, areaServed: "CA", availableLanguage: "English" },
+};
+
 const testimonials = [
   {
     quote: "I highly recommend his web design and development services. Working with him has been a fantastic experience. He delivers not just a website, but a complete business solution designed to enhance your brand, generate leads, and support long-term growth. If you're considering upgrading your online presence, I am confident that you'll be impressed with both the process and the results.",
@@ -268,6 +283,10 @@ function Index() {
       <SiteHeader />
 
       <main>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema).replace(/</g, "\\u003c") }}
+        />
         <section className="relative -mt-20 overflow-hidden pb-24 pt-36 md:pb-28">
           <div aria-hidden="true">
             <div className="ss-mesh left-[-8%] top-[-120px] h-[380px] w-[380px] bg-[#9fe8d8]" />
