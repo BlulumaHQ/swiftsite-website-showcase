@@ -134,7 +134,7 @@ export default function Turnstile({ error }: { error?: string | null }) {
 
   return (
     <div>
-      <div ref={box} />
+      <div ref={box} className="mt-3 empty:hidden" />
       {ask && (
         <p role="alert" style={{ marginTop: 8, fontSize: 14, fontWeight: 600 }}>
           {zh ? "請先勾選上面的方框，再送出一次。" : "Please tick the box above, then send again."}
