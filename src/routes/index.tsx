@@ -258,6 +258,9 @@ function Faq() {
         <div className="mx-auto max-w-[840px]">
           <p className="ss-eyebrow text-center">FAQ</p>
           <h2 className="ss-h2 mt-4 text-center">Questions, answered.</h2>
+          <p className="mx-auto mt-4 max-w-[640px] text-center text-ink-2">
+            Still deciding? Compare <a href="#pricing" className="text-blue hover:underline">setup, hosting and Quick Fix pricing</a> or browse <a href="/work" className="text-blue hover:underline">before-and-after website redesigns</a>.
+          </p>
           <div className="mt-12 border-t border-hairline">
             {faqs.map(([q, a], i) => (
               <div key={q} className="border-b border-hairline">
@@ -331,6 +334,9 @@ function Index() {
             <p className="ss-eyebrow">How it works</p>
             <h2 className="ss-h2 mt-4 max-w-[760px]">Your new website in 3 easy steps.</h2>
             <p className="ss-lead mt-4 max-w-[640px]">No meetings. No long forms. No designer back-and-forth.</p>
+            <p className="mt-4 max-w-[640px] text-ink-2">
+              See <a href="/work" className="text-blue hover:underline">real Canadian small business websites we've rebuilt</a>, check our <a href="#pricing" className="text-blue hover:underline">$199 website redesign pricing</a>, or read the <a href="#faq" className="text-blue hover:underline">website redesign FAQ</a>.
+            </p>
             <div className="mt-14 grid gap-6 md:grid-cols-3">
               {steps.map(([n, t, time, d]) => (
                 <div key={n} className="ss-card">

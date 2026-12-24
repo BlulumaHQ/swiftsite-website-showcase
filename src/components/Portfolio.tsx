@@ -60,7 +60,7 @@ export function Portfolio({ variant }: { variant: "home" | "all" }) {
               <p className="ss-eyebrow !text-mint">Recent work</p>
               <h2 className="ss-h2 mt-4">Real businesses. Brand-new websites.</h2>
             </div>
-            <a href="/work" className="inline-flex min-h-11 items-center text-mint hover:underline">See all work →</a>
+            <a href="/work" className="inline-flex min-h-11 items-center text-mint hover:underline">See all our small business website redesigns →</a>
           </div>
         )}
 

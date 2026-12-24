@@ -65,7 +65,7 @@ export function BeforeAfter() {
             <h2 id="work-h" className="ss-h2 mt-4">Same business. Brand-new website.</h2>
             <p className="mt-4 text-[#c3d3ea]">Real Vancouver businesses. Their own words and photos, rebuilt into a modern website.</p>
           </div>
-          <a href="/work" className="inline-flex min-h-11 items-center text-mint hover:underline">See all work →</a>
+          <a href="/work" className="inline-flex min-h-11 items-center text-mint hover:underline">See all our small business website redesigns →</a>
         </div>
 
         <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Choose an example">
