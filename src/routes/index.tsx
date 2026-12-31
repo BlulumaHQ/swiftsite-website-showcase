@@ -7,9 +7,9 @@ import { SITE_URL, CONTACT_EMAIL, OG_IMAGE } from "@/lib/site";
 import { SiteHeader, SiteFooter, StickyCta } from "@/components/SiteChrome";
 
 const TITLE = "Small Business Website Redesign Canada — $199 | SwiftSite";
-const DESC = "Small business website redesign in Canada: paste your site, get a free designer-checked preview in 48 hours. $199 CAD setup, $25/month hosting & care.";
+const DESC = "Small business website redesign in Canada: send your site, get a free preview checked by a real designer in 48 hours. $199 CAD setup, $25/month care.";
 
-/** Free previews Sony reviews per week. Change this number any time. */
+/** Free previews the lead designer reviews per week. Change this number any time. */
 const WEEKLY_SPOTS = 10;
 
 export const Route = createFileRoute("/")({
@@ -61,9 +61,9 @@ function HeroVisual() {
         <img src={after} alt="Example of a small business website after a SwiftSite rebuild" loading="eager" fetchPriority="high" decoding="async" className="block aspect-[16/10] w-full rounded-md object-cover object-top" />
       </BrowserCard>
       <div className="absolute bottom-0 left-[4%] flex items-center gap-3 rounded-2xl border border-hairline bg-white px-4 py-3 shadow-lg">
-        <img src="/images/sony-lin-swiftsite-lead-designer.webp" alt="SwiftSite lead designer" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
+        <img src="/images/swiftsite-lead-designer.webp" alt="SwiftSite lead designer" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
         <span>
-          <span className="block text-[14px] font-medium text-ink">Checked by Sony Lin</span>
+          <span className="block text-[14px] font-medium text-ink">Checked by our lead designer</span>
           <span className="block text-[14px] text-muted-ink">Lead designer · 500+ websites</span>
         </span>
       </div>
@@ -124,7 +124,7 @@ function SpotsNote({ className = "" }: { className?: string }) {
 
 const faqs = [
   ["Is it really $199?", "Yes. $199 is a one-time setup fee to rebuild and launch your new website. After that, hosting & care is $25/month (or $250/year, 2 months free). You see your new website before you pay anything."],
-  ["Why is it so cheap?", "Because most of the work is automated. Our AI reads your current website and rebuilds it in hours instead of weeks, with no meetings or questionnaires. What isn't automated is the design: Sony Lin, our lead designer with 20 years and 500+ websites behind him, checks every page before it reaches you. Fast because of AI, good because of a real designer."],
+  ["Why is it so cheap?", "Because most of the work is automated. Our AI reads your current website and rebuilds it in hours instead of weeks, with no meetings or questionnaires. What isn't automated is the design: our lead designer, with 20 years and 500+ websites behind him, checks every page before it reaches you. Fast because of AI, good because of a real designer."],
   ["What if I don't like it?", "Then you pay nothing. Your preview is free and no credit card is needed."],
   ["Can you just fix my current website instead?", "Yes. Our Website Quick Fix is $99 CAD for up to 5 small fixes on any platform (WordPress, Wix, Squarespace, Shopify and more), done within 48 hours of getting access. No monthly plan needed."],
   ["Do I have to pay monthly?", "Yes. Every SwiftSite website is hosted and looked after by us for $25/month, or $250/year. It's all-in: secure hosting, backups, security updates and up to 2 small edits a month. Month-to-month, cancel anytime. Your plan runs to the end of the period you've paid for, with no partial refunds."],
@@ -164,26 +164,14 @@ const testimonials = [
     name: "Eric Kim", company: "Eric Kim Realty", url: "https://erickimrealty.com/",
   },
   {
-    quote: "Sony Lin, their lead designer, is a true professional. Over 15 years, he's given our company website a facelift four times.",
-    name: "Kevin Chen", company: "K. Chen Construction Management · Vancouver, BC", url: "https://kchencm.com/",
-  },
-  {
-    quote: "Our old website was honestly ugly. Sony came to us with lots of ideas on his own, and through every round of changes he was always happy to help us get it right.",
-    name: "Eric", company: "TTOP Chicken · Vancouver, BC", url: "https://ttopchicken.com/",
-  },
-  {
     quote: "Since the new website launched, our customers keep telling us how good it looks. Hearing that from them made me really happy. Thank you for the professional design.",
     name: "Golden Chen", company: "NuEra Nutraceuticals", url: "https://nueranutra.com/",
-  },
-  {
-    quote: "Sony Lin has managed our professional websites for years, and he’s always been punctual, dependable, and professional. Thank you, Sony, for taking such good care of our websites. I’d recommend him without hesitation to anyone looking for a web designer.",
-    name: "Patrick Wu", company: "Friendly Dental Centre · Vancouver, BC", url: "https://friendlydental.ca/",
   },
 ];
 
 const whyCheap = [
   ["AI does the heavy lifting", "It reads your current site and rebuilds it in hours, not weeks. No meetings, no questionnaires."],
-  ["A designer checks every page", "Sony Lin, with 500+ websites over 20 years, reviews your site before you ever see it."],
+  ["A designer checks every page", "Our lead designer, with 500+ websites over 20 years, reviews your site before you ever see it."],
   ["You only pay if you love it", "Your preview is a real, live website. Like it? Pay the $199 setup. Don't? Walk away, no charge."],
 ];
 
@@ -233,11 +221,11 @@ function Founder() {
     <section className="ss-section">
       <div className="ss-container">
         <div className="mx-auto flex max-w-[760px] flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
-          <img src="/images/sony-lin-swiftsite-lead-designer.webp" alt="Sony Lin, founder and lead designer of SwiftSite" width={112} height={112} loading="lazy" className="h-28 w-28 shrink-0 rounded-full object-cover" />
+          <img src="/images/swiftsite-lead-designer.webp" alt="SwiftSite lead designer" width={112} height={112} loading="lazy" className="h-28 w-28 shrink-0 rounded-full object-cover" />
           <div>
             <p className="text-[26px] font-light leading-snug tracking-[-0.5px] text-ink">&ldquo;I personally review every website before you see it.&rdquo;</p>
             <p className="mt-4 leading-relaxed text-ink-2">SwiftSite is run by a real designer, not a template factory. I've built 500+ websites over 20 years for small businesses, clinics, contractors and restaurants in Vancouver. Every SwiftSite website gets the same care.</p>
-            <p className="mt-4 text-ink"><span className="font-medium">Sony Lin</span> <span className="text-muted-ink">· Founder &amp; Lead Designer</span></p>
+            <p className="mt-4 text-ink"><span className="font-medium">Lead Designer</span> <span className="text-muted-ink">· SwiftSite</span></p>
           </div>
         </div>
       </div>
