@@ -26,6 +26,7 @@ SwiftSite is for Canadian small businesses that already have a website and want 
 ## Key pages
 
 - [Home](https://swiftsite.ca/): the offer, how it works, pricing, FAQ and the free preview form.
+- [Insights](https://swiftsite.ca/insights): what a website rebuild keeps, changes and needs, e.g. [what a rebuild keeps](https://swiftsite.ca/insights/what-a-website-rebuild-keeps).
 - [Work](https://swiftsite.ca/work): real small business websites rebuilt by SwiftSite.
 
 ## Contact

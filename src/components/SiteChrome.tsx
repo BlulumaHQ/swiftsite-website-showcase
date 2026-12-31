@@ -89,7 +89,7 @@ export function SiteFooter() {
           </p>
         </div>
         <ul className="grid grid-cols-2 gap-x-8 sm:flex sm:gap-6">
-          {navLinks.map(([l, h]) => (
+          {[...navLinks, ["Insights", "/insights"] as const].map(([l, h]) => (
             <li key={h}><a href={h} className="inline-block py-3 text-[15px] text-[#c3d3ea] hover:text-mint">{l}</a></li>
           ))}
         </ul>
