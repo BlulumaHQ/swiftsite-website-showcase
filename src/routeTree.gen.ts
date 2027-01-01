@@ -11,15 +11,21 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as GoLiveRouteImport } from './routes/go-live'
+import { Route as HostingAndCareRouteImport } from './routes/hosting-and-care'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as PreviewRouteImport } from './routes/preview'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SwiftsiteVsWixRouteImport } from './routes/swiftsite-vs-wix'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as WebsiteQuickFixRouteImport } from './routes/website-quick-fix'
+import { Route as WebsiteRedesignCostRouteImport } from './routes/website-redesign-cost'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
+import { Route as WebsitesSlugRouteImport } from './routes/websites.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,6 +35,16 @@ const IndexRoute = IndexRouteImport.update({
 const GoLiveRoute = GoLiveRouteImport.update({
   id: '/go-live',
   path: '/go-live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HostingAndCareRoute = HostingAndCareRouteImport.update({
+  id: '/hosting-and-care',
+  path: '/hosting-and-care',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PreviewRoute = PreviewRouteImport.update({
@@ -51,9 +67,24 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SwiftsiteVsWixRoute = SwiftsiteVsWixRouteImport.update({
+  id: '/swiftsite-vs-wix',
+  path: '/swiftsite-vs-wix',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebsiteQuickFixRoute = WebsiteQuickFixRouteImport.update({
+  id: '/website-quick-fix',
+  path: '/website-quick-fix',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebsiteRedesignCostRoute = WebsiteRedesignCostRouteImport.update({
+  id: '/website-redesign-cost',
+  path: '/website-redesign-cost',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkRoute = WorkRouteImport.update({
@@ -76,45 +107,68 @@ const PSlugRoute = PSlugRouteImport.update({
   path: '/p/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WebsitesSlugRoute = WebsitesSlugRouteImport.update({
+  id: '/websites/$slug',
+  path: '/websites/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/go-live': typeof GoLiveRoute
+  '/hosting-and-care': typeof HostingAndCareRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/preview': typeof PreviewRoute
   '/privacy': typeof PrivacyRoute
   '/review': typeof ReviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/swiftsite-vs-wix': typeof SwiftsiteVsWixRoute
   '/terms': typeof TermsRoute
+  '/website-quick-fix': typeof WebsiteQuickFixRoute
+  '/website-redesign-cost': typeof WebsiteRedesignCostRoute
   '/work': typeof WorkRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/p/$slug': typeof PSlugRoute
+  '/websites/$slug': typeof WebsitesSlugRoute
   '/insights/': typeof InsightsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/go-live': typeof GoLiveRoute
+  '/hosting-and-care': typeof HostingAndCareRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/preview': typeof PreviewRoute
   '/privacy': typeof PrivacyRoute
   '/review': typeof ReviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/swiftsite-vs-wix': typeof SwiftsiteVsWixRoute
   '/terms': typeof TermsRoute
+  '/website-quick-fix': typeof WebsiteQuickFixRoute
+  '/website-redesign-cost': typeof WebsiteRedesignCostRoute
   '/work': typeof WorkRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/p/$slug': typeof PSlugRoute
+  '/websites/$slug': typeof WebsitesSlugRoute
   '/insights': typeof InsightsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/go-live': typeof GoLiveRoute
+  '/hosting-and-care': typeof HostingAndCareRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/preview': typeof PreviewRoute
   '/privacy': typeof PrivacyRoute
   '/review': typeof ReviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/swiftsite-vs-wix': typeof SwiftsiteVsWixRoute
   '/terms': typeof TermsRoute
+  '/website-quick-fix': typeof WebsiteQuickFixRoute
+  '/website-redesign-cost': typeof WebsiteRedesignCostRoute
   '/work': typeof WorkRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/p/$slug': typeof PSlugRoute
+  '/websites/$slug': typeof WebsitesSlugRoute
   '/insights/': typeof InsightsIndexRoute
 }
 export interface FileRouteTypes {
@@ -122,54 +176,78 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/go-live'
+    | '/hosting-and-care'
+    | '/how-it-works'
     | '/preview'
     | '/privacy'
     | '/review'
     | '/sitemap.xml'
+    | '/swiftsite-vs-wix'
     | '/terms'
+    | '/website-quick-fix'
+    | '/website-redesign-cost'
     | '/work'
     | '/insights/$slug'
     | '/p/$slug'
+    | '/websites/$slug'
     | '/insights/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/go-live'
+    | '/hosting-and-care'
+    | '/how-it-works'
     | '/preview'
     | '/privacy'
     | '/review'
     | '/sitemap.xml'
+    | '/swiftsite-vs-wix'
     | '/terms'
+    | '/website-quick-fix'
+    | '/website-redesign-cost'
     | '/work'
     | '/insights/$slug'
     | '/p/$slug'
+    | '/websites/$slug'
     | '/insights'
   id:
     | '__root__'
     | '/'
     | '/go-live'
+    | '/hosting-and-care'
+    | '/how-it-works'
     | '/preview'
     | '/privacy'
     | '/review'
     | '/sitemap.xml'
+    | '/swiftsite-vs-wix'
     | '/terms'
+    | '/website-quick-fix'
+    | '/website-redesign-cost'
     | '/work'
     | '/insights/$slug'
     | '/p/$slug'
+    | '/websites/$slug'
     | '/insights/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   GoLiveRoute: typeof GoLiveRoute
+  HostingAndCareRoute: typeof HostingAndCareRoute
+  HowItWorksRoute: typeof HowItWorksRoute
   PreviewRoute: typeof PreviewRoute
   PrivacyRoute: typeof PrivacyRoute
   ReviewRoute: typeof ReviewRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SwiftsiteVsWixRoute: typeof SwiftsiteVsWixRoute
   TermsRoute: typeof TermsRoute
+  WebsiteQuickFixRoute: typeof WebsiteQuickFixRoute
+  WebsiteRedesignCostRoute: typeof WebsiteRedesignCostRoute
   WorkRoute: typeof WorkRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
   PSlugRoute: typeof PSlugRoute
+  WebsitesSlugRoute: typeof WebsitesSlugRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
 }
 
@@ -187,6 +265,20 @@ declare module '@tanstack/react-router' {
       path: '/go-live'
       fullPath: '/go-live'
       preLoaderRoute: typeof GoLiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hosting-and-care': {
+      id: '/hosting-and-care'
+      path: '/hosting-and-care'
+      fullPath: '/hosting-and-care'
+      preLoaderRoute: typeof HostingAndCareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/preview': {
@@ -217,11 +309,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/swiftsite-vs-wix': {
+      id: '/swiftsite-vs-wix'
+      path: '/swiftsite-vs-wix'
+      fullPath: '/swiftsite-vs-wix'
+      preLoaderRoute: typeof SwiftsiteVsWixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/website-quick-fix': {
+      id: '/website-quick-fix'
+      path: '/website-quick-fix'
+      fullPath: '/website-quick-fix'
+      preLoaderRoute: typeof WebsiteQuickFixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/website-redesign-cost': {
+      id: '/website-redesign-cost'
+      path: '/website-redesign-cost'
+      fullPath: '/website-redesign-cost'
+      preLoaderRoute: typeof WebsiteRedesignCostRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work': {
@@ -252,20 +365,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/websites/$slug': {
+      id: '/websites/$slug'
+      path: '/websites/$slug'
+      fullPath: '/websites/$slug'
+      preLoaderRoute: typeof WebsitesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   GoLiveRoute: GoLiveRoute,
+  HostingAndCareRoute: HostingAndCareRoute,
+  HowItWorksRoute: HowItWorksRoute,
   PreviewRoute: PreviewRoute,
   PrivacyRoute: PrivacyRoute,
   ReviewRoute: ReviewRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SwiftsiteVsWixRoute: SwiftsiteVsWixRoute,
   TermsRoute: TermsRoute,
+  WebsiteQuickFixRoute: WebsiteQuickFixRoute,
+  WebsiteRedesignCostRoute: WebsiteRedesignCostRoute,
   WorkRoute: WorkRoute,
   InsightsSlugRoute: InsightsSlugRoute,
   PSlugRoute: PSlugRoute,
+  WebsitesSlugRoute: WebsitesSlugRoute,
   InsightsIndexRoute: InsightsIndexRoute,
 }
 export const routeTree = rootRouteImport

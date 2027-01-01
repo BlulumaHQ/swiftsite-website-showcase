@@ -27,6 +27,12 @@ SwiftSite is for Canadian small businesses that already have a website and want 
 
 - [Home](https://swiftsite.ca/): the offer, how it works, pricing, FAQ and the free preview form.
 - [Insights](https://swiftsite.ca/insights): what a website rebuild keeps, changes and needs, e.g. [what a rebuild keeps](https://swiftsite.ca/insights/what-a-website-rebuild-keeps).
+- [How it works](https://swiftsite.ca/how-it-works): every step, who does what, when you pay, what happens to the domain and email.
+- [Website redesign cost in Canada](https://swiftsite.ca/website-redesign-cost): builders, web companies and SwiftSite compared over 1 to 5 years.
+- [Website Quick Fix](https://swiftsite.ca/website-quick-fix): up to 5 small fixes on any platform for $99 CAD, within 48 hours of access, no monthly plan.
+- [Hosting and care](https://swiftsite.ca/hosting-and-care): what $25 a month covers and what counts as a small edit.
+- [SwiftSite vs Wix and Squarespace](https://swiftsite.ca/swiftsite-vs-wix): prices, who does the work, and who should pick which.
+- By trade: [pet businesses](https://swiftsite.ca/websites/pet-businesses), [contractors and trades](https://swiftsite.ca/websites/contractors-and-trades), [restaurants and cafés](https://swiftsite.ca/websites/restaurants-and-cafes).
 - [Work](https://swiftsite.ca/work): real small business websites rebuilt by SwiftSite.
 
 ## Contact

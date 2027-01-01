@@ -323,7 +323,7 @@ function Index() {
             <h2 className="ss-h2 mt-4 max-w-[760px]">Your new website in 3 easy steps.</h2>
             <p className="ss-lead mt-4 max-w-[640px]">No meetings. No long forms. No designer back-and-forth.</p>
             <p className="mt-4 max-w-[640px] text-ink-2">
-              See <a href="/work" className="text-blue hover:underline">real Canadian small business websites we've rebuilt</a>, check our <a href="#pricing" className="text-blue hover:underline">$199 website redesign pricing</a>, or read the <a href="#faq" className="text-blue hover:underline">website redesign FAQ</a>.
+              See <a href="/work" className="text-blue hover:underline">real Canadian small business websites we've rebuilt</a>, check our <a href="#pricing" className="text-blue hover:underline">$199 website redesign pricing</a>, or read <a href="/how-it-works" className="text-blue hover:underline">every step in detail</a>.
             </p>
             <div className="mt-14 grid gap-6 md:grid-cols-3">
               {steps.map(([n, t, time, d]) => (
@@ -386,10 +386,10 @@ function Index() {
                     <li key={f} className="flex gap-3"><Check className="text-mint" />{f}</li>
                   ))}
                 </ul>
-                <p className="mt-auto pt-8 text-[14px] text-muted-dark">Required with every SwiftSite website. If you cancel, we send you your website files.</p>
+                <p className="mt-auto pt-8 text-[14px] text-muted-dark">Required with every SwiftSite website. If you cancel, we send you your website files. <a href="/hosting-and-care" className="text-mint hover:underline">What counts as a small edit?</a></p>
               </div>
             </div>
-            <p className="mx-auto mt-6 max-w-[760px] text-center text-ink-2">Wix and Squarespace plans run about $20–35 a month, and you still build and update the website yourself. With SwiftSite, it's built for you and looked after for you.</p>
+            <p className="mx-auto mt-6 max-w-[760px] text-center text-ink-2">Wix and Squarespace plans run about $20–35 a month, and you still build and update the website yourself. With SwiftSite, it's built for you and looked after for you. <a href="/swiftsite-vs-wix" className="text-blue hover:underline">Compare them side by side</a> or see <a href="/website-redesign-cost" className="text-blue hover:underline">what a redesign costs in Canada</a>.</p>
             <div className="mx-auto mt-6 flex max-w-[960px] flex-col gap-4 rounded-[14px] border border-dashed border-[#c9d6e6] bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-[18px] font-normal">Want more customers to find you?</p>
@@ -409,7 +409,7 @@ function Index() {
                     ))}
                   </ul>
                   <p className="mt-5 text-[14px] text-ink-2">Up to 5 small fixes · done within 48 hours of getting access · we confirm the list before you pay.</p>
-                  <p className="mt-1 text-[14px] text-muted-ink">Not included: redesigns, new pages, new features, plugin or theme licence fees.</p>
+                  <p className="mt-1 text-[14px] text-muted-ink">Not included: redesigns, new pages, new features, plugin or theme licence fees. <a href="/website-quick-fix" className="text-blue hover:underline">More about Quick Fix</a></p>
                 </div>
                 <div className="flex shrink-0 flex-col items-start gap-4 md:items-end">
                   <p className="flex items-baseline gap-2"><span className="tnum text-[48px] font-light leading-none tracking-[-1.5px]">$99</span><span className="text-muted-ink">CAD</span></p>

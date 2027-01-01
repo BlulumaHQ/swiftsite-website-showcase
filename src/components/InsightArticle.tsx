@@ -1,8 +1,14 @@
 import type { Block, Insight } from "@/data/insights";
+import { A } from "@/components/PageKit";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 
 export const formatDay = (iso: string) => new Date(iso).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-const bold = (s: string) => s.split(/\*\*([^*]+)\*\*/).map((p, i) => (i % 2 ? <strong key={i} className="font-medium text-ink">{p}</strong> : p));
+/** **bold** and [label](href) inside article text. */
+const bold = (s: string) => s.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).map((p, i) => {
+  if (p.startsWith("**")) return <strong key={i} className="font-medium text-ink">{p.slice(2, -2)}</strong>;
+  const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+  return link ? <A key={i} href={link[2] ?? "/"}>{link[1]}</A> : p;
+});
 
 function Body({ b }: { b: Block }) {
   if (b.t === "h") return <h2 className="mb-4 mt-14 text-[30px] font-light leading-[1.2] tracking-[-0.6px] text-ink">{b.x}</h2>;

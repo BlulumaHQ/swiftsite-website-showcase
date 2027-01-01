@@ -8,6 +8,12 @@ export const navLinks = [
   ["FAQ", "/#faq"],
 ] as const;
 
+const footerLinks: [string, string][][] = [
+  [["How it works", "/how-it-works"], ["Work", "/work"], ["Redesign cost", "/website-redesign-cost"], ["Insights", "/insights"]],
+  [["Quick Fix, $99", "/website-quick-fix"], ["Hosting and care", "/hosting-and-care"], ["SwiftSite vs Wix", "/swiftsite-vs-wix"], ["FAQ", "/#faq"]],
+  [["Pet businesses", "/websites/pet-businesses"], ["Contractors and trades", "/websites/contractors-and-trades"], ["Restaurants and cafés", "/websites/restaurants-and-cafes"]],
+];
+
 /** variant "dark" = navy wordmark for light backgrounds; "light" = white wordmark for dark backgrounds. */
 export function Logo({ variant = "dark" }: { variant?: "dark" | "light" }) {
   const src = variant === "light" ? "/images/swiftsite-logo-white.svg" : "/images/swiftsite-logo-dark.svg";
@@ -80,7 +86,7 @@ export function StickyCta() {
 export function SiteFooter() {
   return (
     <footer className="bg-ink pb-24 pt-14 text-white md:pb-14">
-      <div className="ss-container grid gap-8 md:grid-cols-[1fr_auto]">
+      <div className="ss-container grid gap-10 lg:grid-cols-[1.3fr_2fr]">
         <div>
           <Logo variant="light" />
           <p className="mt-4 text-[#c3d3ea]">Brand-new websites for Canadian small businesses.</p>
@@ -88,16 +94,18 @@ export function SiteFooter() {
             Vancouver, BC · <a href={`mailto:${CONTACT_EMAIL}`} className="inline-block py-3 text-[#c3d3ea] hover:text-mint">{CONTACT_EMAIL}</a>
           </p>
         </div>
-        <ul className="grid grid-cols-2 gap-x-8 sm:flex sm:gap-6">
-          {[...navLinks, ["Insights", "/insights"] as const].map(([l, h]) => (
-            <li key={h}><a href={h} className="inline-block py-3 text-[15px] text-[#c3d3ea] hover:text-mint">{l}</a></li>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3">
+          {footerLinks.map((col) => (
+            <ul key={col[0]![1]}>
+              {col.map(([l, h]) => <li key={h}><a href={h} className="inline-block py-2 text-[15px] text-[#c3d3ea] hover:text-mint max-md:py-2.5">{l}</a></li>)}
+            </ul>
           ))}
-        </ul>
+        </nav>
       </div>
       <div className="ss-container">
         <div className="mt-10 border-t border-dark-border pt-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[14px] text-muted-dark">© 2026 SwiftSite</p>
+            <p className="text-[14px] text-muted-dark">© {new Date().getFullYear()} SwiftSite</p>
             <p className="flex gap-6 text-[14px]">
               <a href="/privacy" className="inline-block py-3 text-muted-dark hover:text-mint">Privacy Policy</a>
               <a href="/terms" className="inline-block py-3 text-muted-dark hover:text-mint">Terms of Service</a>
