@@ -102,6 +102,20 @@ async function servePreview(projectId: string, v: string, k?: string): Promise<R
   });
 }
 
+/** Basic security headers on every page. */
+const SECURITY: Record<string, string> = {
+  "strict-transport-security": "max-age=31536000",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "content-security-policy": "frame-ancestors 'self'",
+  "permissions-policy": "camera=(), microphone=(), geolocation=()",
+};
+const secure = (res: Response): Response => {
+  const headers = new Headers(res.headers);
+  for (const [k, v] of Object.entries(SECURITY)) if (!headers.has(k)) headers.set(k, v);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+};
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const url = new URL(request.url);
@@ -112,7 +126,7 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return secure(await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
